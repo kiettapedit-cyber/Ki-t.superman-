@@ -1,0 +1,132 @@
+
+--==================================================
+-- KIET DEP ZAI BLACK RAINBOW INTRO + FLIGHT
+-- DELTA EXECUTOR | MOBILE + PC
+--==================================================
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- REMOVE OLD INTRO
+local Old = PlayerGui:FindFirstChild("KietBlackIntro")
+if Old then
+    Old:Destroy()
+end
+
+--==================================================
+-- BLACK SCREEN
+--==================================================
+
+local Gui = Instance.new("ScreenGui")
+Gui.Name = "KietBlackIntro"
+Gui.IgnoreGuiInset = true
+Gui.ResetOnSpawn = false
+Gui.DisplayOrder = 999999
+Gui.Parent = PlayerGui
+
+local Background = Instance.new("Frame")
+Background.Size = UDim2.fromScale(1, 1)
+Background.Position = UDim2.fromScale(0, 0)
+Background.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Background.BorderSizePixel = 0
+Background.Parent = Gui
+
+--==================================================
+-- WELCOME TEXT
+--==================================================
+
+local Text = Instance.new("TextLabel")
+Text.Size = UDim2.new(0.9, 0, 0, 100)
+Text.Position = UDim2.new(0.05, 0, 0.5, -50)
+Text.BackgroundTransparency = 1
+Text.Text = "CHÀO MỪNG BẠN ĐÃ DÙNG\nSCRIPT CỦA KIỆT ĐẸP ZAI"
+Text.TextColor3 = Color3.new(1, 1, 1)
+Text.Font = Enum.Font.GothamBlack
+Text.TextSize = 25
+Text.TextWrapped = true
+Text.TextXAlignment = Enum.TextXAlignment.Center
+Text.TextYAlignment = Enum.TextYAlignment.Center
+Text.Parent = Background
+
+-- GLOW EFFECT
+local Glow = Instance.new("UIStroke")
+Glow.Thickness = 1.5
+Glow.Transparency = 0.1
+Glow.Parent = Text
+
+--==================================================
+-- RAINBOW FLASH EFFECT
+--==================================================
+
+local running = true
+local hue = 0
+local flash = 0
+
+task.spawn(function()
+    while running and Gui.Parent do
+        hue = (hue + 0.008) % 1
+        flash = (flash + 0.12) % 1
+
+        local color = Color3.fromHSV(hue, 1, 1)
+
+        Text.TextColor3 = color
+        Glow.Color = color
+
+        -- FLASH / GLOW
+        Text.TextTransparency = math.abs(math.sin(flash * math.pi)) * 0.3
+        Glow.Transparency = 0.05 + math.abs(math.sin(flash * math.pi)) * 0.5
+        Glow.Thickness = 2 + math.abs(math.sin(flash * math.pi)) * 3
+
+        task.wait(0.035)
+    end
+end)
+
+--==================================================
+-- AUTO CLOSE AFTER 3 SECONDS
+--==================================================
+
+task.wait(3)
+
+running = false
+
+local Fade = TweenInfo.new(0.4, Enum.EasingStyle.Quad)
+
+TweenService:Create(Text, Fade, {
+    TextTransparency = 1
+}):Play()
+
+TweenService:Create(Glow, Fade, {
+    Transparency = 1
+}):Play()
+
+TweenService:Create(Background, Fade, {
+    BackgroundTransparency = 1
+}):Play()
+
+task.wait(0.45)
+Gui:Destroy()
+
+--==================================================
+-- ORIGINAL FLIGHT SCRIPT
+--==================================================
+
+local UserInputService = game:GetService("UserInputService")
+
+local isMobile = UserInputService.TouchEnabled
+    and not UserInputService.KeyboardEnabled
+
+if isMobile then
+    loadstring(game:HttpGet(
+        "https://raw.githubusercontent.com/396abc/Script/refs/heads/main/MobileFly.lua"
+    ))()
+else
+    loadstring(game:HttpGet(
+        "https://raw.githubusercontent.com/396abc/Script/refs/heads/main/FlyR15.lua"
+    ))()
+end
+
+-- // More scripts: https://t.me/+X-HS7qugKIQ0MTRi
